@@ -1,0 +1,5 @@
+corpus/raw/
+__pycache__/
+*.log
+publicar.log
+corpus/fulltext/

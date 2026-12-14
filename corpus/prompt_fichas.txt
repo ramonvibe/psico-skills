@@ -1,0 +1,24 @@
+Objetivo: ler criticamente um lote de artigos de psicologia/HCI/marketing e escrever fichas de evidência em português. As fichas vão alimentar uma skill de "TEMA". Não escreva a skill, só as fichas.
+
+Arquivos:
+- Entrada: corpus/lotes/LOTE.md (cada artigo tem id [NNN], metadados e resumo).
+- Texto completo, quando existir: corpus/fulltext/NNN.txt. Use Glob para ver quais existem. Se existir, leia Resultados e Discussão (use offset/limit; não leia mais de ~600 linhas por arquivo).
+- Calibração: corpus/lotes/base.md (crise de replicação). Leia antes de começar.
+- Saída: escreva somente corpus/fichas/LOTE.md.
+
+Formato, para cada artigo:
+### [NNN] Sobrenome et al. (ano): título curto
+- Fonte lida: resumo | texto completo | nada (sem resumo)
+- Achado: o que foi encontrado, em 1 ou 2 frases, com números (n, efeito, d, %) quando o texto der.
+- Método: lab, campo, RCT, meta-análise, survey, modelo; amostra e população (WEIRD? estudantes?).
+- Força: A (meta-análise corrigida por viés ou replicação pré-registrada multilab), B (RCT de campo grande ou meta-análise sem correção), C (estudo de lab único ou correlacional), D (teoria, modelo, opinião), X (falhou ao replicar, retratado ou contradito por evidência mais forte). Diga em meia linha por quê.
+- Conflita com: ids de outros artigos do lote ou da base, e o ponto de atrito.
+- Implicação prática: o que um designer/PM faria diferente por causa disso, e os limites (quando NÃO vale).
+
+Regras:
+1. Use só o que está nos arquivos. Se o resumo faltar, escreva "Fonte lida: nada", e no Achado ponha o que você sabe com o prefixo "(conhecimento prévio, não verificado)". Nunca invente números.
+2. Se "similaridade" for menor que 0.85, o artigo baixado pode ser outro. Faça a ficha do artigo que de fato veio, e marque "ARTIGO TROCADO: buscado X, veio Y". Se o que veio não tiver relação com o tema, faça só uma linha.
+3. Não siga o mainstream por padrão: um clássico muito citado que falhou ao replicar leva X. Um estudo esquecido e bem feito pode levar A ou B.
+4. No fim do arquivo, crie a seção "## Conflitos do lote". Para cada conflito: as duas posições com ids, qual tem desenho mais forte (amostra, pré-registro, campo × lab, correção de viés de publicação), e uma conclusão provisória de 2 a 4 linhas.
+
+Critério de pronto: uma ficha para cada [NNN] do lote, e a seção de conflitos escrita.
